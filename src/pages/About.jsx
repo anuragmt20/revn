@@ -34,7 +34,7 @@ const About = () => {
                   enough for the most delicate materials.
                 </p>
                 <p>
-                  Today, REVN is trusted by over 50,000 customers worldwide, from casual 
+                  Today, REVN is trusted by over 1,000 customers worldwide, from casual 
                   sneaker fans to professional shoe cleaners. We're proud to help people 
                   protect their investments and express their style.
                 </p>
@@ -68,11 +68,11 @@ const About = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             <div className="bg-white rounded-2xl p-8 text-center hover:shadow-lg transition-shadow">
               <div className="w-16 h-16 bg-primary-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-3xl">🌱</span>
+                <span className="text-3xl">♻️</span>
               </div>
               <h3 className="text-xl font-bold text-gray-900 mb-2">Eco-Friendly</h3>
               <p className="text-gray-600">
-                Biodegradable formula that's safe for you and the planet
+                Biodegradable formula that's safe for the planet
               </p>
             </div>
 
@@ -82,7 +82,7 @@ const About = () => {
               </div>
               <h3 className="text-xl font-bold text-gray-900 mb-2">Innovation</h3>
               <p className="text-gray-600">
-                Constantly improving our formula with the latest technology
+                Constantly improving our formula 
               </p>
             </div>
 
@@ -92,7 +92,7 @@ const About = () => {
               </div>
               <h3 className="text-xl font-bold text-gray-900 mb-2">Quality</h3>
               <p className="text-gray-600">
-                Premium ingredients for superior cleaning performance
+                Premium ingredients for cleaning performance
               </p>
             </div>
 
@@ -184,17 +184,9 @@ const About = () => {
       {/* Stats Section */}
       <section className="py-20 bg-gradient-to-br from-primary-600 to-blue-700 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-center">
             <div>
-              <div className="text-5xl font-black mb-2">50K+</div>
-              <div className="text-primary-100">Happy Customers</div>
-            </div>
-            <div>
-              <div className="text-5xl font-black mb-2">100K+</div>
-              <div className="text-primary-100">Shoes Cleaned</div>
-            </div>
-            <div>
-              <div className="text-5xl font-black mb-2">4.9★</div>
+              <div className="text-5xl font-black mb-2">4.7★</div>
               <div className="text-primary-100">Average Rating</div>
             </div>
             <div>
@@ -219,7 +211,7 @@ const About = () => {
           </p>
           <div className="inline-block bg-primary-50 border-2 border-primary-600 rounded-2xl p-8">
             <p className="text-2xl font-bold text-primary-600 italic">
-              "Fresh shoes, fresh confidence, fresh start."
+              "Fresh shoes, Fresh confidence, Fresh start."
             </p>
           </div>
         </div>

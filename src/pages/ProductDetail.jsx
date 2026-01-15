@@ -5,14 +5,18 @@ const ProductDetail = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const product = location.state?.product;
-  const [quantity, setQuantity] = useState(1);
   const [selectedImage, setSelectedImage] = useState(0);
 
   const images = [
-    { src: "/src/assets/images/all_products.jpg", alt: "Complete Kit" },
-    { src: "/src/assets/images/premium_form_bottle.jpg", alt: "Foam Bottle" },
-    { src: "/src/assets/images/product_on_beach.jpg", alt: "Lifestyle Shot" }
+    { src: "/src/assets/images/product_on_beach.jpg", alt: "Lifestyle Shot" },
+    { src: "/src/assets/images/foam.png", alt: "Premium Cleaning Foam" },
+    { src: "/src/assets/images/brush.png", alt: "Soft Bristle Brush" },
+    { src: "/src/assets/images/cloth.png", alt: "Microfiber Cloth" },
+    { src: "/src/assets/images/all_products.jpg", alt: "Complete Kit" }
   ];
+
+  const prevImage = () => setSelectedImage((i) => (i - 1 + images.length) % images.length);
+  const nextImage = () => setSelectedImage((i) => (i + 1) % images.length);
 
   if (!product) {
     return (
@@ -30,14 +34,7 @@ const ProductDetail = () => {
     );
   }
 
-  const handleQuantityChange = (change) => {
-    const newQuantity = quantity + change;
-    if (newQuantity >= 1) {
-      setQuantity(newQuantity);
-    }
-  };
-
-  const totalPrice = (product.price * quantity).toFixed(2);
+  const totalPrice = Number(product.price).toFixed(2);
 
   return (
     <div className="pt-20">
@@ -57,29 +54,35 @@ const ProductDetail = () => {
           {/* Product Image */}
           <div className="space-y-4">
             <div className="bg-gradient-to-br from-primary-100 to-blue-100 rounded-3xl p-8 flex items-center justify-center shadow-xl overflow-hidden">
-              <img 
-                src={images[selectedImage].src}
-                alt={images[selectedImage].alt}
-                className="w-full h-96 object-contain"
-              />
-            </div>
-            <div className="grid grid-cols-3 gap-4">
-              {images.map((image, index) => (
-                <div 
-                  key={index}
-                  onClick={() => setSelectedImage(index)}
-                  className={`bg-gradient-to-br from-primary-50 to-blue-50 rounded-xl p-2 flex items-center justify-center cursor-pointer hover:shadow-md transition-shadow overflow-hidden ${
-                    selectedImage === index ? 'border-2 border-primary-600' : 'border-2 border-transparent'
-                  }`}
+              <div className="relative w-full">
+                <img 
+                  src={images[selectedImage].src}
+                  alt={images[selectedImage].alt}
+                  className="w-full h-96 object-contain"
+                />
+
+                <button
+                  onClick={prevImage}
+                  aria-label="Previous image"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 bg-white/90 text-gray-800 rounded-full p-2 shadow hover:bg-white"
                 >
-                  <img 
-                    src={image.src}
-                    alt={image.alt}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              ))}
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                  </svg>
+                </button>
+
+                <button
+                  onClick={nextImage}
+                  aria-label="Next image"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 bg-white/90 text-gray-800 rounded-full p-2 shadow hover:bg-white"
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
             </div>
+            {/* Thumbnails removed - main image only as requested */}
           </div>
 
           {/* Product Details */}
@@ -101,7 +104,7 @@ const ProductDetail = () => {
               <span className="text-gray-600">(1,234 reviews)</span>
             </div>
 
-            <div className="text-5xl font-black text-primary-600">${totalPrice}</div>
+            <div className="text-5xl font-black text-primary-600">₹{totalPrice}</div>
 
             <p className="text-lg text-gray-600 leading-relaxed">{product.description}</p>
 
@@ -127,38 +130,30 @@ const ProductDetail = () => {
               </ul>
             </div>
 
-            {/* Quantity Selector */}
-            <div>
-              <label className="block text-sm font-semibold text-gray-900 mb-3">Quantity</label>
-              <div className="flex items-center gap-4">
-                <button
-                  onClick={() => handleQuantityChange(-1)}
-                  className="w-12 h-12 rounded-full border-2 border-gray-300 flex items-center justify-center hover:border-primary-600 hover:text-primary-600 transition-colors"
-                >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 12H4" />
-                  </svg>
-                </button>
-                <span className="text-2xl font-bold text-gray-900 w-12 text-center">{quantity}</span>
-                <button
-                  onClick={() => handleQuantityChange(1)}
-                  className="w-12 h-12 rounded-full border-2 border-gray-300 flex items-center justify-center hover:border-primary-600 hover:text-primary-600 transition-colors"
-                >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-
             {/* Buy Button */}
             <div className="space-y-3">
-              <button className="w-full bg-primary-600 text-white py-4 rounded-full font-bold text-lg hover:bg-primary-700 transition-all duration-200 shadow-lg hover:shadow-xl">
-                Add to Cart - ${totalPrice}
-              </button>
-              <button className="w-full bg-gray-100 text-gray-900 py-4 rounded-full font-bold text-lg hover:bg-gray-200 transition-all duration-200">
-                Buy Now
-              </button>
+              {product && (
+                (() => {
+                  const waNumber = '919497516303';
+                  const message = `Hello, I am interested in ${product.name} (₹${totalPrice}). Please assist me with purchasing.`;
+                  const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+                  return (
+                    <a
+                      href={waHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Buy Now on WhatsApp"
+                      className="w-full inline-flex items-center justify-center gap-3 bg-green-600 text-white py-4 rounded-full font-bold text-lg hover:bg-green-700 transition-all duration-200"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                        <path d="M20.52 3.48A11.91 11.91 0 0012 .5C6.2.5 1.5 5.2 1.5 11c0 1.93.5 3.8 1.47 5.43L.5 23.5l6.2-2.05A11.94 11.94 0 0012 22.5c5.8 0 10.5-4.7 10.5-10.5 0-3.01-1.18-5.82-3.98-8.52zM12 20.5c-1.3 0-2.57-.35-3.69-1.01l-.26-.16-3.69 1.22 1.24-3.6-.17-.29A8.01 8.01 0 014 11c0-4.42 3.58-8 8-8s8 3.58 8 8-3.58 8-8 8z"/>
+                        <path d="M17.21 14.1c-.29-.14-1.7-.84-1.96-.94-.26-.1-.45-.14-.64.14-.19.29-.74.94-.9 1.13-.16.19-.32.21-.61.07-.29-.14-1.22-.45-2.33-1.44-.86-.77-1.44-1.72-1.61-2.01-.17-.29-.02-.45.13-.59.13-.13.29-.33.44-.5.15-.17.2-.29.3-.48.1-.19.05-.36-.02-.5-.07-.14-.64-1.54-.88-2.11-.23-.55-.47-.48-.64-.49-.17-.02-.36-.02-.55-.02-.19 0-.5.07-.76.36-.26.29-1 1.01-1 2.46 0 1.45 1.03 2.86 1.17 3.06.14.19 2.02 3.08 4.9 4.32 2.48 1.05 2.48.7 2.93.66.45-.04 1.46-.6 1.67-1.18.21-.59.21-1.09.15-1.18-.07-.09-.26-.14-.55-.28z"/>
+                      </svg>
+                      Buy Now on WhatsApp
+                    </a>
+                  );
+                })()
+              )}
             </div>
 
             {/* Trust Badges */}
@@ -166,17 +161,14 @@ const ProductDetail = () => {
               <div className="text-center">
                 <div className="text-2xl mb-1">🚚</div>
                 <div className="text-xs font-semibold text-gray-900">Free Shipping</div>
-                <div className="text-xs text-gray-600">Over $30</div>
               </div>
               <div className="text-center">
                 <div className="text-2xl mb-1">✓</div>
                 <div className="text-xs font-semibold text-gray-900">30-Day Return</div>
-                <div className="text-xs text-gray-600">Money Back</div>
               </div>
               <div className="text-center">
                 <div className="text-2xl mb-1">🔒</div>
                 <div className="text-xs font-semibold text-gray-900">Secure Payment</div>
-                <div className="text-xs text-gray-600">SSL Encrypted</div>
               </div>
             </div>
           </div>

@@ -41,9 +41,13 @@ const Navbar = () => {
                 {link.name}
               </Link>
             ))}
-            <button className="bg-primary-600 text-white px-6 py-2.5 rounded-full font-medium hover:bg-primary-700 transition-colors duration-200 shadow-lg hover:shadow-xl">
+            <a
+              href="/shop"
+              aria-label="Buy Now - go to shop"
+              className="bg-primary-600 text-white px-6 py-2.5 rounded-full font-medium hover:bg-primary-700 transition-colors duration-200 shadow-lg hover:shadow-xl"
+            >
               Buy Now
-            </button>
+            </a>
           </div>
 
           {/* Mobile menu button */}
@@ -90,9 +94,14 @@ const Navbar = () => {
                 {link.name}
               </Link>
             ))}
-            <button className="w-full text-left px-3 py-2 bg-primary-600 text-white rounded-md font-medium hover:bg-primary-700 transition-colors duration-200">
+            <a
+              href="/shop"
+              onClick={() => setIsOpen(false)}
+              aria-label="Buy Now - go to shop"
+              className="w-full text-left px-3 py-2 bg-primary-600 text-white rounded-md font-medium hover:bg-primary-700 transition-colors duration-200"
+            >
               Buy Now
-            </button>
+            </a>
           </div>
         </div>
       )}

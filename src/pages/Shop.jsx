@@ -9,15 +9,15 @@ const Shop = () => {
     {
       id: 1,
       name: 'REVN Premium Foam Kit',
-      price: 49.99,
+      price: 249,
       size: 'Complete Kit',
       popular: true,
       description: 'Everything you need for professional shoe cleaning at home',
       features: [
-        'Premium Cleaning Foam (250ml)',
+        'Premium Cleaning Foam (100ml)',
         'Professional Soft-Bristle Brush',
         'Premium Microfiber Cloth',
-        'Cleans 50+ pairs of shoes',
+        'Cleans 20+ pairs of shoes',
         'Safe for all materials'
       ],
     }
@@ -67,7 +67,7 @@ const Shop = () => {
                 <div className="p-8">
                   <h3 className="text-2xl font-bold text-gray-900 mb-2">{product.name}</h3>
                   <div className="text-4xl font-black text-primary-600 mb-4">
-                    ${product.price}
+                    ₹{product.price}
                   </div>
                   <p className="text-gray-600 mb-6">{product.description}</p>
 
@@ -107,39 +107,7 @@ const Shop = () => {
         </div>
       </section>
 
-      {/* Bundle Offer Section */}
-      <section className="py-20 bg-gradient-to-br from-gray-50 to-blue-50">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-gradient-to-r from-primary-600 to-blue-700 rounded-3xl p-12 text-white shadow-2xl">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-              <div>
-                <div className="inline-block bg-yellow-400 text-gray-900 px-4 py-2 rounded-full text-sm font-bold mb-4">
-                  Limited Time Offer
-                </div>
-                <h2 className="text-4xl font-black mb-4">Multi-Pack & Save 25%</h2>
-                <p className="text-xl opacity-90 mb-6">
-                  Get 3 REVN Premium Foam Kits and save big. Perfect for multiple pairs 
-                  or sharing with friends and family!
-                </p>
-                <div className="flex items-baseline gap-4 mb-6">
-                  <span className="text-5xl font-black">$112.49</span>
-                  <span className="text-2xl line-through opacity-60">$149.97</span>
-                </div>
-                <button className="bg-white text-primary-600 px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition-all duration-200 shadow-xl">
-                  Get Multi-Pack Deal
-                </button>
-              </div>
-              <div className="flex items-center justify-center">
-                <img 
-                  src="/src/assets/images/packaing_box.jpg" 
-                  alt="REVN Multi-Pack Bundle"
-                  className="w-80 h-80 object-contain rounded-2xl"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      
 
       {/* What's Included Section */}
       <section className="py-20 bg-white border-t border-gray-100">
@@ -157,20 +125,26 @@ const Shop = () => {
             <div className="bg-gradient-to-br from-primary-50 to-blue-50 rounded-2xl p-8 text-center hover:shadow-xl transition-shadow">
               <div className="mb-4 flex justify-center">
                 <img 
-                  src="/src/assets/images/premium_form_bottle.jpg" 
+                  src="/src/assets/images/foam.png" 
                   alt="Premium Cleaning Foam"
                   className="w-32 h-32 object-contain"
                 />
               </div>
               <h3 className="text-2xl font-bold text-gray-900 mb-3">Premium Cleaning Foam</h3>
               <p className="text-gray-600 leading-relaxed">
-                250ml of our professional-grade cleaning formula. pH-balanced, biodegradable, 
+                100ml of our professional-grade cleaning formula. pH-balanced, biodegradable, 
                 and safe for all shoe materials.
               </p>
             </div>
 
             <div className="bg-gradient-to-br from-primary-50 to-blue-50 rounded-2xl p-8 text-center hover:shadow-xl transition-shadow">
-              <div className="text-7xl mb-4">🖌️</div>
+              <div className="mb-4 flex justify-center">
+                <img
+                  src="/src/assets/images/brush.png"
+                  alt="Soft Bristle Brush"
+                  className="w-32 h-32 object-contain"
+                />
+              </div>
               <h3 className="text-2xl font-bold text-gray-900 mb-3">Soft-Bristle Brush</h3>
               <p className="text-gray-600 leading-relaxed">
                 Professional cleaning brush with soft bristles that won't damage delicate 
@@ -179,7 +153,13 @@ const Shop = () => {
             </div>
 
             <div className="bg-gradient-to-br from-primary-50 to-blue-50 rounded-2xl p-8 text-center hover:shadow-xl transition-shadow">
-              <div className="text-7xl mb-4">🧽</div>
+              <div className="mb-4 flex justify-center">
+                <img
+                  src="/src/assets/images/cloth.png"
+                  alt="Microfiber Cloth"
+                  className="w-32 h-32 object-contain"
+                />
+              </div>
               <h3 className="text-2xl font-bold text-gray-900 mb-3">Microfiber Cloth</h3>
               <p className="text-gray-600 leading-relaxed">
                 Premium ultra-soft microfiber cloth for gentle wiping and buffing. 
@@ -199,7 +179,7 @@ const Shop = () => {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="text-center">
               <div className="w-20 h-20 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <svg className="w-10 h-10 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -207,18 +187,9 @@ const Shop = () => {
                 </svg>
               </div>
               <h3 className="font-bold text-gray-900 mb-2">Free Shipping</h3>
-              <p className="text-gray-600 text-sm">On orders over $30</p>
+              <p className="text-gray-600 text-sm">All over India</p>
             </div>
 
-            <div className="text-center">
-              <div className="w-20 h-20 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg className="w-10 h-10 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                </svg>
-              </div>
-              <h3 className="font-bold text-gray-900 mb-2">Money Back Guarantee</h3>
-              <p className="text-gray-600 text-sm">30-day returns</p>
-            </div>
 
             <div className="text-center">
               <div className="w-20 h-20 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">

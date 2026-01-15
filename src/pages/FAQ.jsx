@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const FAQ = () => {
   const [openIndex, setOpenIndex] = useState(null);
@@ -14,7 +15,7 @@ const FAQ = () => {
     },
     {
       question: 'How long does one bottle last?',
-      answer: 'A regular 200ml bottle can clean 30-40 pairs of shoes, a 400ml bottle handles 70-80 pairs, and our XL 750ml bottle can clean over 150 pairs. Actual usage depends on how dirty your shoes are and how much product you use per cleaning.'
+      answer: 'A regular 100ml bottle can clean 15-20 pairs of shoes Actual usage depends on how dirty your shoes are and how much product you use per cleaning.'
     },
     {
       question: 'Is REVN eco-friendly?',
@@ -38,11 +39,11 @@ const FAQ = () => {
     },
     {
       question: 'What\'s your return policy?',
-      answer: 'We offer a 30-day money-back guarantee. If you\'re not completely satisfied with REVN, return it within 30 days for a full refund. We\'re confident you\'ll love the results, but if not, we make returns easy and hassle-free.'
+      answer: 'We offer hassle-free returns for products that are damaged or expired. If you receive a damaged or expired item, contact support with your order details and we\'ll provide a replacement or a full refund.'
     },
     {
       question: 'How long does shipping take?',
-      answer: 'We offer free shipping on orders over $30. Standard shipping takes 2-3 business days within the continental US. Express shipping is available at checkout for next-day delivery. You\'ll receive tracking information as soon as your order ships.'
+      answer: 'We offer free shipping all over india. Standard shipping takes 2-3 days . Express shipping is available at checkout for next-day delivery. You\'ll receive tracking information as soon as your order ships.'
     },
     {
       question: 'Can I use REVN on colored shoes?',
@@ -57,6 +58,8 @@ const FAQ = () => {
   const toggleFAQ = (index) => {
     setOpenIndex(openIndex === index ? null : index);
   };
+
+  const navigate = useNavigate();
 
   return (
     <div className="pt-20">
@@ -176,7 +179,11 @@ const FAQ = () => {
           <p className="text-xl mb-8 opacity-90">
             Join thousands of satisfied customers and experience the difference
           </p>
-          <button className="bg-white text-primary-600 px-12 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition-all duration-200 shadow-xl hover:shadow-2xl">
+          <button
+            onClick={() => navigate('/shop')}
+            aria-label="Shop Now - go to shop"
+            className="bg-white text-primary-600 px-12 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition-all duration-200 shadow-xl hover:shadow-2xl"
+          >
             Shop Now
           </button>
         </div>

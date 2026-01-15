@@ -6,10 +6,12 @@ import About from './pages/About';
 import Shop from './pages/Shop';
 import ProductDetail from './pages/ProductDetail';
 import FAQ from './pages/FAQ';
+import ScrollToTop from './components/ScrollToTop';
 
 function App() {
   return (
     <Router>
+      <ScrollToTop />
       <div className="flex flex-col min-h-screen">
         <Navbar />
         <main className="flex-grow">

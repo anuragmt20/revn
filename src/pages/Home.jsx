@@ -37,12 +37,12 @@ const Home = () => {
               </div>
               <div className="flex items-center gap-8 pt-4">
                 <div>
-                  <div className="text-3xl font-bold text-gray-900">50K+</div>
+                  <div className="text-3xl font-bold text-gray-900">1K+</div>
                   <div className="text-sm text-gray-600">Happy Customers</div>
                 </div>
                 <div className="w-px h-12 bg-gray-300"></div>
                 <div>
-                  <div className="text-3xl font-bold text-gray-900">4.9★</div>
+                  <div className="text-3xl font-bold text-gray-900">4.7★</div>
                   <div className="text-sm text-gray-600">Average Rating</div>
                 </div>
               </div>
